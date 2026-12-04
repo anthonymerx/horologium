@@ -44,6 +44,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 - The pot's dimensions, capacity and emptying time are cited from Suzanne Young, "An Athenian
   Clepsydra", *Hesperia* 8 (1939) 274–284. Nothing from the article is reproduced; the drawing is a new
   section made from the published numbers.
+- `public/sounds/`: two water sounds generated with ElevenLabs sound effects for this page
+  (see `public/sounds/NOTICE.txt`). Modern sounds, not recordings of the ancient pot.
 - The workshop kit in `src/kit/` is MIT-licensed (`src/kit/LICENSE`).
 
 ## Planetary elements and validation data
