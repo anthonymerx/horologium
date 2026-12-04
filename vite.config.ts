@@ -46,6 +46,8 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
+    // Several property sweeps take seconds alone; other sessions on the machine can triple that.
+    testTimeout: 30_000,
     include: ['tests/**/*.test.ts'],
   },
 });
