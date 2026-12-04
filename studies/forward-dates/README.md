@@ -41,13 +41,13 @@ calendar, or another overflow tuple for date arithmetic. Add an offset to a
 valid Julian Day instead:
 
 ```js
-import { core } from '@antonsoloviev/horologium';
+import { core } from '@anthonymercer/horologium';
 
 const nextDay = core.gregorianToJD(2025, 2, 28) + 1;
 core.jdToGregorian(nextDay); // { year: 2025, month: 3, day: 1 }
 ```
 
-The source correction is unreleased. These input checks do not change a
+The correction shipped in 0.3.0 (2026-11-26). These input checks do not change a
 calendar's historical status, the Islamic moon-sighting caveat, or astronomical
 accuracy. Invalid fields do not establish a historical date.
 
