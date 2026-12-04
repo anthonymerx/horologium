@@ -33,6 +33,19 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+## Time-keepers page
+
+- `public/sources/kenyon-1920-ch67.jpg`: the page of F. G. Kenyon, *Aristotelis Atheniensium
+  Respublica* (Oxford, 1920) with chapter 67, from the Internet Archive scan
+  [aristotelisathen00aris](https://archive.org/details/aristotelisathen00aris), leaf 80, reduced in size.
+  Published in 1920 and in the public domain in the United States. Retrieval, original hash and conversion
+  are recorded in `public/sources/provenance.json`. The Greek on the page is transcribed from this print;
+  the English translation and notes are new.
+- The pot's dimensions, capacity and emptying time are cited from Suzanne Young, "An Athenian
+  Clepsydra", *Hesperia* 8 (1939) 274–284. Nothing from the article is reproduced; the drawing is a new
+  section made from the published numbers.
+- The workshop kit in `src/kit/` is MIT-licensed (`src/kit/LICENSE`).
+
 ## Planetary elements and validation data
 
 The numeric orbital elements and mean-anomaly correction coefficients in

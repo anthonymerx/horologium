@@ -1,0 +1,15 @@
+{
+  "kenyon-1920-ch67.jpg": {
+    "edition": "F. G. Kenyon, Aristotelis Atheniensium Respublica, Oxford, 1920",
+    "passage": "Constitution of the Athenians 67.1-5 with apparatus (running head LXVII)",
+    "archive": "https://archive.org/details/aristotelisathen00aris",
+    "leaf": 80,
+    "source": "https://ia600507.us.archive.org/BookReader/BookReaderImages.php?zip=/28/items/aristotelisathen00aris/aristotelisathen00aris_jp2.zip&file=aristotelisathen00aris_jp2/aristotelisathen00aris_0080.jp2&id=aristotelisathen00aris&scale=1&rotate=0",
+    "retrieved": "2026-12-03",
+    "originalJpegSha256": "de681fd08b2eac54976e43bc7edfaab7b0c13aeb7adfe484828f11e5f2e5736f",
+    "conversion": "Pillow thumbnail within 1200x2000, JPEG quality 82; complete page, no crop",
+    "sha256": "96f852689422349cb125ba555d4e9c8f700889aa5a57aa375265c81bc84a2d57",
+    "bytes": 347310,
+    "rights": "Published 1920; public domain in the United States."
+  }
+}
