@@ -129,7 +129,8 @@ each speech ran against water leaving a pot. The page is a working model of the 
 (inventory P 2084, about 400 BCE): pour a speech's allowance from *Constitution of the Athenians* 67.2,
 open the bronze tube, and stop it when the clerk reads, as 67.3 requires. On a measured day the official
 may not stop it. The page reads the passage in Greek from Kenyon's 1920 text, with a new English
-translation, notes and the printed page.
+translation, notes and the printed page. Optional water sounds, generated for the page and labelled as
+modern, get quieter as the model's outflow slows.
 
 The model takes the pot's published dimensions (Suzanne Young, *Hesperia* 8, 1939, 274–284) and
 Torricelli's law, with one constant set to Young's measured six minutes for a full pot. Two things come

@@ -1,0 +1,9 @@
+Sounds on the time-keepers page
+
+water-pour.mp3     a short pour of water into a clay pail, 2.5 s
+water-running.mp3  a thin stream of water running into a basin, 6 s loop
+
+Both were generated for this page with ElevenLabs sound effects on 2026-12-04 from text
+prompts that describe the sound only. They are modern sounds made for a working model,
+not recordings of the Agora clepsydra or of any ancient object. The page plays them only
+after a visitor pours or opens the tube, and Settings turns them off.

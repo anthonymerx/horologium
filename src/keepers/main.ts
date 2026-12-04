@@ -19,13 +19,15 @@ import {
   CHOUS,
   calibrate,
   idealConstant,
+  levelFor,
   minutesAtYoungsRate,
   POT,
   secondsLeft,
   step,
 } from './model.js';
-import { drawPot, MOUTH } from './pot.js';
+import { drawPot, MOUTH, OVERFLOW } from './pot.js';
 import { GREEK, NOTES } from './reading.js';
+import { waterSound } from './sound.js';
 
 const app = document.getElementById('app');
 if (!app) throw new Error('missing #app mount point');
@@ -96,7 +98,7 @@ app.innerHTML = `
     <section class="bench" aria-labelledby="bench-title">
       <div class="bench-figure">
         <div class="pot-host" id="pot-host"></div>
-        <p class="figure-note">Section drawn from the published dimensions of the Agora clepsydra (inventory P 2084, about 400 BCE). A modern working model, not a photograph.</p>
+        <p class="figure-note">Section drawn from the published dimensions of the Agora clepsydra (inventory P 2084, about 400 BCE). A modern working model, not a photograph. The water sounds were generated for this page (modern, not a recording); their loudness follows the model’s outflow, and Settings turns them off.</p>
       </div>
       <div class="bench-panel">
         <h1 id="bench-title">Stop the water for the law</h1>
@@ -180,6 +182,7 @@ app.innerHTML = `
         <li>The pot: Suzanne Young, “An Athenian Clepsydra”, <cite>Hesperia</cite> 8 (1939) 274–284 (<a href="https://www.ascsa.edu.gr/uploads/media/hesperia/146678.pdf">PDF from the American School</a>). Dimensions p. 274 n. 2; capacity p. 279; the six-minute mean and three minutes a chous p. 281; the Poseideon days, 9 h 28 min to 9 h 34 min of daylight in Athens, p. 281 n. 41.</li>
         <li>The text: F. G. Kenyon, <cite>Aristotelis Atheniensium Respublica</cite> (Oxford, 1920), page image from the <a href="https://archive.org/details/aristotelisathen00aris">Internet Archive</a>.</li>
         <li>The model is modern: the inside follows the published outside profile, the tube sits at the floor, and outflow follows Torricelli’s law with one constant set to Young’s six minutes. The drawing is a section made for this page.</li>
+        <li>Sound: two short effects generated with ElevenLabs for this page, a pour and running water. They are modern sounds, not recordings of the ancient pot.</li>
         <li>Not known, and not modelled: how a ten-chous allowance was poured, how long a clerk took to read, and what the measured day’s total was in choes. You decide when the clerk starts and stops.</li>
       </ul>
     </section>
@@ -190,7 +193,9 @@ app.innerHTML = `
 `;
 
 migrateThemeChoice();
-mountSettings(document.getElementById('kit-settings') as HTMLElement, startSettings(kitConfig));
+const kit = startSettings({ ...kitConfig, sound: true });
+mountSettings(document.getElementById('kit-settings') as HTMLElement, kit);
+const sound = waterSound(kit);
 
 const potHost = document.getElementById('pot-host') as HTMLElement;
 const pot = drawPot(clock);
@@ -228,6 +233,7 @@ function setOpen(open: boolean, fromThumb = true): void {
   state.open = open;
   if (!fromThumb) thumb.set(open ? 0 : 1);
   tubeButton.textContent = open ? 'Stop the tube' : 'Open the tube';
+  sound.run(open && clock.litres > 0, flowNow());
   tubeButton.setAttribute('aria-pressed', String(open));
   if (open && clock.litres <= 0) say('The pot is empty. Pour the allowance first.');
   else say(open ? 'The tube is open: the speaker’s water is running.' : 'The tube is stopped.');
@@ -243,6 +249,7 @@ function pourNext(animated: boolean): void {
   const from = clock.litres;
   const to = from + choes * CHOUS;
   state.poured += choes;
+  if (animated) sound.pour();
   if (animated && !motionReduced()) {
     // Add the water as it pours, so an open tube keeps draining during the animation.
     let added = 0;
@@ -326,6 +333,11 @@ function render(): void {
   thumb.refresh();
 }
 
+/** The outflow now as a share of a full pot's: Torricelli, so the square root of the level. */
+function flowNow(): number {
+  return clock.litres > 0 ? Math.sqrt(levelFor(agoraPot, clock.litres) / OVERFLOW) : 0;
+}
+
 let last = performance.now();
 function frame(now: number): void {
   const dt = Math.min(0.25, (now - last) / 1000) * state.speed;
@@ -344,6 +356,7 @@ function frame(now: number): void {
         announce('The water has run out.');
       }
     }
+    sound.run(state.open && clock.litres > 0, flowNow());
     render();
   }
   requestAnimationFrame(frame);

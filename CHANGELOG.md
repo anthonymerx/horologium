@@ -12,6 +12,8 @@ All notable changes to this project are documented in this file.
   reads; on a measured day the water cannot be stopped. A chart shows the first chous running out in
   about 2 min 08 s and the second in about 3 min 53 s. Kenyon's Greek of 67.2–4 with a new translation,
   word notes and the printed page.
+- Water sounds on the time-keepers page, generated for it and labelled modern: a pour, and running
+  water whose loudness follows the model's outflow. Settings turns them off.
 
 ### Changed
 

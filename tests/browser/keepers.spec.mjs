@@ -85,6 +85,39 @@ test('on a measured day the official may not stop the water', async ({ page }) =
   await expect(page.getByRole('button', { name: 'Stop the tube' })).toBeVisible();
 });
 
+test('the water sounds load only after the visitor pours, and not at all with sound off', async ({
+  page,
+}) => {
+  const sounds = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/sounds/')) sounds.push(new URL(request.url()).pathname);
+  });
+  await open(page);
+  expect(sounds).toEqual([]);
+  await page.getByRole('button', { name: 'Pour the allowance' }).click();
+  await page.getByRole('button', { name: 'Open the tube' }).click();
+  await expect.poll(() => sounds.length).toBe(2);
+  expect(sounds.sort()).toEqual([
+    '/horologium/sounds/water-pour.mp3',
+    '/horologium/sounds/water-running.mp3',
+  ]);
+
+  const quiet = [];
+  const other = await page.context().newPage();
+  other.on('request', (request) => {
+    if (request.url().includes('/sounds/')) quiet.push(request.url());
+  });
+  await other.addInitScript(() =>
+    localStorage.setItem('officina:horologium:settings:v1', JSON.stringify({ sound: false })),
+  );
+  await other.goto('./keepers.html');
+  await other.getByRole('button', { name: 'Pour the allowance' }).click();
+  await other.getByRole('button', { name: 'Open the tube' }).click();
+  await other.waitForTimeout(800);
+  expect(quiet).toEqual([]);
+  await other.close();
+});
+
 test('a Greek word opens its note', async ({ page }) => {
   await open(page);
   await page.getByRole('button', { name: 'κλεψύδραι' }).click();
