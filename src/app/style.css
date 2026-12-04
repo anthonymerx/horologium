@@ -1,6 +1,9 @@
 /* Horologium — bronze & verdigris, papyrus by day, night sky after dark. */
 
-:root {
+/* Light (papyrus) values match :root and any element marked light, so the kit's theme
+   swatches show the real colours whatever the page is showing. */
+:root,
+[data-theme="light"] {
   --papyrus: #ede3c8;
   --papyrus-dim: #e2d5b0;
   --ink: #2b2013;
@@ -36,19 +39,21 @@
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
-  --bg: #0b1220;
-  --fg: #e8e6da;
-  --fg-soft: #b7b39c;
-  --card-bg: #131c2e;
-  --card-border: rgba(232, 230, 218, 0.14);
-  --shadow: rgba(0, 0, 0, 0.5);
-  --accent: #6fb7a4;
-  --accent-text: #6fb7a4;
-  --focus: #6fb7a4;
-  --gilt-border: #d9b64a;
-  --gilt-text: #d9b64a;
-  color-scheme: dark;
+@media screen {
+  [data-theme="dark"] {
+    --bg: #0b1220;
+    --fg: #e8e6da;
+    --fg-soft: #b7b39c;
+    --card-bg: #131c2e;
+    --card-border: rgba(232, 230, 218, 0.14);
+    --shadow: rgba(0, 0, 0, 0.5);
+    --accent: #6fb7a4;
+    --accent-text: #6fb7a4;
+    --focus: #6fb7a4;
+    --gilt-border: #d9b64a;
+    --gilt-text: #d9b64a;
+    color-scheme: dark;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -66,6 +71,20 @@
     --gilt-text: #d9b64a;
     color-scheme: dark;
   }
+}
+
+/* The workshop kit's settings panel takes the page's palette and faces. */
+:root,
+[data-theme] {
+  --kit-ground: var(--bg);
+  --kit-surface: var(--card-bg);
+  --kit-ink: var(--fg);
+  --kit-muted: var(--fg-soft);
+  --kit-rule: var(--card-border);
+  --kit-accent: var(--accent-text);
+  --kit-focus: var(--focus);
+  --kit-font-body: var(--font-body);
+  --kit-font-display: var(--font-display);
 }
 
 * {
@@ -86,7 +105,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: calc(17px * var(--kit-text-scale, 1));
   line-height: 1.5;
   transition:
     background 0.3s ease,
@@ -176,24 +195,24 @@ select {
   margin: 0.4em 0 0;
 }
 
-.theme-toggle {
+.header-tools {
   position: absolute;
-  top: 1.6rem;
+  top: 1.2rem;
   right: 20px;
   /* Above .wrap (z-index 1), which spans the header and would take the clicks. */
   z-index: 2;
-  background: transparent;
-  border: 1px solid var(--card-border);
-  border-radius: 999px;
-  padding: 0.45em 0.9em;
-  cursor: pointer;
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
 }
-.theme-toggle:hover {
-  border-color: var(--gilt-border);
+
+.header-link {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--gilt-text);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
 
 /* ---------- Dial ---------- */
@@ -768,9 +787,9 @@ select {
   .controls-row {
     gap: 0.7rem 1rem;
   }
-  .theme-toggle {
+  .header-tools {
     position: static;
-    display: block;
+    justify-content: center;
     margin: 0 auto 0.8rem;
   }
 }

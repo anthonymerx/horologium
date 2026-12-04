@@ -1,5 +1,8 @@
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import { workshopKit } from './src/kit/vite.ts';
+import { kitConfig } from './src/kit.config.ts';
 import { contentSecurityPolicy } from './vite.csp.ts';
 
 const thirdPartyNotices = readFileSync(
@@ -10,6 +13,7 @@ const thirdPartyNotices = readFileSync(
 export default defineConfig({
   base: '/horologium/',
   plugins: [
+    workshopKit(kitConfig),
     contentSecurityPolicy(),
     {
       name: 'third-party-notices',
@@ -33,6 +37,12 @@ export default defineConfig({
   build: {
     outDir: 'dist/app',
     target: 'es2022',
+    rollupOptions: {
+      input: {
+        clock: fileURLToPath(new URL('./index.html', import.meta.url)),
+        keepers: fileURLToPath(new URL('./keepers.html', import.meta.url)),
+      },
+    },
   },
   test: {
     environment: 'node',

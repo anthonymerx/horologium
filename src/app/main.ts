@@ -1,5 +1,10 @@
 import './fonts/fonts.css';
+import '../kit/tokens.css';
+import '../kit/kit.css';
 import './style.css';
+import { startSettings } from '../kit/dom.js';
+import { mountSettings } from '../kit/panel.js';
+import { kitConfig } from '../kit.config.js';
 import { planetModel } from '../lib/astronomy/planets.js';
 import { dateToJD } from '../lib/core/jd.js';
 import { buildBackDial } from './backdial.js';
@@ -8,6 +13,7 @@ import { buildControls, formatDateReadout } from './controls.js';
 import { buildDial } from './dial.js';
 import { buildSeasonalReadout } from './seasonal.js';
 import { buildTablets } from './tablets.js';
+import { migrateThemeChoice } from './theme-migration.js';
 
 // Calendar names and open explanations can need a different script, subset or
 // style after time travel. Load the bundled faces while the page is online so
@@ -20,7 +26,10 @@ if (!app) throw new Error('missing #app mount point');
 app.innerHTML = `
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <button class="theme-toggle" type="button" id="theme-toggle">Night sky</button>
+    <div class="header-tools">
+      <a class="header-link" href="keepers.html">Time-keepers</a>
+      <div id="kit-settings"></div>
+    </div>
     <div class="wrap">
       <h1 class="wordmark">Horologium</h1>
       <p class="tagline">What time is it in Babylon? A live clock for the calendars of the ancient world.</p>
@@ -122,32 +131,7 @@ setInterval(() => {
   controls.tick(dateToJD(new Date()));
 }, 15000);
 
-// Theme preference stays in this browser's local storage.
-const themeToggle = document.getElementById('theme-toggle') as HTMLButtonElement;
-function currentTheme(): 'light' | 'dark' {
-  const attr = document.documentElement.getAttribute('data-theme');
-  if (attr === 'light' || attr === 'dark') return attr;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-function applyThemeLabel() {
-  themeToggle.textContent = currentTheme() === 'dark' ? 'Papyrus by day' : 'Night sky';
-}
-themeToggle.addEventListener('click', () => {
-  const next = currentTheme() === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  try {
-    localStorage.setItem('horologium-theme', next);
-  } catch {
-    /* private browsing or storage disabled: theme just won't persist */
-  }
-  applyThemeLabel();
-});
-try {
-  const saved = localStorage.getItem('horologium-theme');
-  if (saved === 'light' || saved === 'dark')
-    document.documentElement.setAttribute('data-theme', saved);
-} catch {
-  /* ignore */
-}
-applyThemeLabel();
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyThemeLabel);
+// Settings (theme, text size, motion) come from the shared workshop kit; a theme chosen with
+// the old two-way button carries over once.
+migrateThemeChoice();
+mountSettings(document.getElementById('kit-settings') as HTMLElement, startSettings(kitConfig));

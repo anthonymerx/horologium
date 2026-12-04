@@ -1,0 +1,514 @@
+/* Time-keepers: the court water clock. Clay and water on Horologium's papyrus and night sky. */
+
+:root,
+[data-theme="light"] {
+  --clay: #b5643c;
+  --clay-dark: #7a3d22;
+  --glaze: #3a2a20;
+  --water: #2c6f82;
+  --water-soft: rgba(44, 111, 130, 0.78);
+  --water-line: #1d4f5e;
+}
+@media screen {
+  [data-theme="dark"] {
+    --clay: #c27850;
+    --clay-dark: #8c4a2b;
+    --glaze: #1c1410;
+    --water: #7cc3d0;
+    --water-soft: rgba(84, 165, 184, 0.72);
+    --water-line: #b9e3ea;
+  }
+}
+
+.keepers-header {
+  padding-bottom: 0.4rem;
+}
+.wordmark-small {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+}
+.wordmark-small a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.keepers {
+  position: relative;
+  z-index: 1;
+}
+
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  margin: 1.2rem 0 3.5rem;
+}
+
+.bench-figure {
+  position: sticky;
+  top: 1rem;
+}
+.pot-host {
+  position: relative;
+}
+.pot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.figure-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+  max-width: 46ch;
+}
+
+.pot-clay {
+  fill: var(--clay);
+  stroke: var(--clay-dark);
+  stroke-width: 1.2;
+}
+.pot-rim {
+  stroke-width: 1;
+}
+.pot-glaze {
+  fill: none;
+  stroke: var(--glaze);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.pot-water {
+  fill: var(--water-soft);
+}
+.pot-surface {
+  stroke: var(--water-line);
+  stroke-width: 2;
+}
+.pot-bronze {
+  fill: var(--bronze);
+  stroke: var(--bronze-dark);
+  stroke-width: 1;
+}
+.pot-hole {
+  fill: var(--bg);
+  stroke: var(--clay-dark);
+  stroke-width: 1.2;
+}
+.pot-tick {
+  stroke: var(--fg);
+  stroke-width: 1.4;
+}
+.pot-chous {
+  stroke: var(--fg);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+.pot-label {
+  fill: var(--fg);
+  font-family: var(--font-body);
+  font-size: calc(11.5px * var(--kit-label-scale, 1));
+}
+.pot-stop-label {
+  font-style: italic;
+}
+.pot-basin {
+  fill: none;
+  stroke: var(--clay-dark);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.pot-stream {
+  fill: none;
+  stroke: var(--water);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-dasharray: 14 3;
+  opacity: 0;
+}
+.pot-stream.is-flowing {
+  opacity: 1;
+  animation: pour 0.6s linear infinite;
+}
+@keyframes pour {
+  to {
+    stroke-dashoffset: -17;
+  }
+}
+.pot-hint {
+  fill: var(--fg-soft);
+  font-style: italic;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pot-stream.is-flowing {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
+[data-motion="reduced"] .pot-stream.is-flowing {
+  animation: none;
+  stroke-dasharray: none;
+}
+
+/* The official's thumb: a round pad drawn over the kit's 44 px knob. */
+.kit-drag-knob.pot-thumb {
+  background: transparent;
+  box-shadow: none;
+}
+.kit-drag-knob.pot-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50% 50% 46% 46%;
+  background: radial-gradient(circle at 40% 35%, #f0c9a4, #c98f68 70%);
+  border: 1.5px solid var(--clay-dark);
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+.bench-panel h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  line-height: 1.15;
+  margin: 0 0 0.6rem;
+  letter-spacing: 0.02em;
+}
+.lede {
+  margin: 0 0 1.2rem;
+  max-width: 52ch;
+}
+
+.choice-group {
+  border: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.choice-group legend {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--gilt-text);
+  margin-bottom: 0.35rem;
+}
+.choice-group label {
+  display: flex;
+  gap: 0.55rem;
+  align-items: baseline;
+  padding: 0.3rem 0;
+  cursor: pointer;
+}
+.choice-group label > span {
+  display: flex;
+  flex-direction: column;
+}
+.choice-group small {
+  color: var(--fg-soft);
+  font-size: 0.85rem;
+}
+.choice-group input {
+  accent-color: var(--accent-text);
+}
+.choice-group input:disabled + span {
+  opacity: 0.55;
+}
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.2rem;
+}
+.choice-row legend {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.3rem 0 0.9rem;
+}
+.act {
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--gilt-border);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--fg);
+  cursor: pointer;
+}
+.act[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+.act-primary {
+  background: var(--water-line);
+  border-color: var(--water-line);
+  color: #fff;
+}
+[data-theme="dark"] .act-primary {
+  color: #0b1220;
+}
+.act-quiet {
+  border-color: var(--card-border);
+  color: var(--fg-soft);
+}
+.act:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.clerk-warning {
+  margin: 0 0 0.8rem;
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--carnelian);
+  background: var(--card-bg);
+}
+
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 1.2rem;
+  margin: 0 0 1rem;
+}
+.readouts div {
+  border-top: 1px solid var(--card-border);
+  padding-top: 0.35rem;
+}
+.readouts dt {
+  font-size: 0.82rem;
+  color: var(--fg-soft);
+}
+.readouts dd {
+  margin: 0;
+  font-size: 1.12rem;
+  font-variant-numeric: tabular-nums;
+}
+.status {
+  min-height: 1.5em;
+  color: var(--fg-soft);
+  font-style: italic;
+}
+
+.essay {
+  margin: 0 0 3.5rem;
+}
+.essay h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.45rem;
+  letter-spacing: 0.03em;
+  margin: 0 0 1rem;
+}
+.essay-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.essay-text p {
+  max-width: 60ch;
+  margin: 0 0 0.9rem;
+}
+.chart-figure {
+  margin: 0;
+}
+.level-chart {
+  width: 100%;
+  height: auto;
+}
+.chart-grid {
+  stroke: var(--card-border);
+}
+.chart-tick {
+  stroke: var(--fg-soft);
+}
+.chart-label {
+  fill: var(--fg-soft);
+  font-size: calc(13.5px * var(--kit-label-scale, 1));
+  font-family: var(--font-body);
+}
+.chart-agora {
+  fill: none;
+  stroke: var(--water-line);
+  stroke-width: 3;
+}
+.chart-even {
+  fill: none;
+  stroke: var(--fg-soft);
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+.chart-chous {
+  stroke: var(--fg-soft);
+  stroke-dasharray: 3 4;
+}
+.chart-dot-steady {
+  fill: var(--fg-soft);
+}
+.chart-dot {
+  fill: var(--water-line);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.chart-note,
+.chart-name {
+  fill: var(--fg);
+  font-size: calc(15px * var(--kit-label-scale, 1));
+  font-family: var(--font-body);
+}
+.chart-name-agora {
+  fill: var(--water-line);
+  font-weight: 600;
+}
+
+.allotments {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0.8rem;
+}
+.allotments caption {
+  text-align: left;
+  color: var(--fg-soft);
+  margin-bottom: 0.5rem;
+}
+.allotments th,
+.allotments td {
+  text-align: left;
+  padding: 0.55rem 0.7rem 0.55rem 0;
+  border-bottom: 1px solid var(--card-border);
+  vertical-align: top;
+}
+.allotments thead th {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--gilt-text);
+}
+.allotments tbody th {
+  font-weight: 500;
+}
+.allotments [lang="grc"] {
+  display: block;
+  color: var(--fg-soft);
+  font-style: italic;
+}
+.table-note {
+  color: var(--fg-soft);
+  max-width: 75ch;
+}
+
+.reading-source {
+  max-width: 75ch;
+  color: var(--fg-soft);
+}
+.reading-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.greek {
+  font-family: var(--font-native);
+  font-size: 1.22rem;
+  line-height: 1.65;
+  margin: 1rem 0 0.25rem;
+}
+.english {
+  margin: 0 0 1rem;
+  color: var(--fg-soft);
+  max-width: 68ch;
+}
+.section-no {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--gilt-text);
+  margin-right: 0.3rem;
+}
+.word {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--water);
+  padding: 0 0.05em;
+  cursor: pointer;
+}
+.word[aria-pressed="true"] {
+  background: var(--water-soft);
+  color: var(--bg);
+}
+.note-panel {
+  position: sticky;
+  top: 1rem;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  padding: 1rem 1.1rem;
+  min-height: 8rem;
+}
+.note-word {
+  font-family: var(--font-native);
+  font-size: 1.35rem;
+  margin: 0 0 0.4rem;
+}
+.note-hint {
+  color: var(--fg-soft);
+  margin: 0;
+}
+.scan {
+  margin: 1.5rem 0 0;
+  max-width: 420px;
+}
+.scan img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--card-border);
+}
+.scan figcaption {
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+}
+.sources ul {
+  max-width: 80ch;
+  padding-left: 1.1rem;
+}
+.sources li {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  /* The drawings scale down with the screen; their words should not. */
+  .pot-label {
+    font-size: calc(15px * var(--kit-label-scale, 1));
+  }
+  .chart-label {
+    font-size: calc(19px * var(--kit-label-scale, 1));
+  }
+  .chart-note,
+  .chart-name {
+    font-size: calc(20px * var(--kit-label-scale, 1));
+  }
+  .allotments th,
+  .allotments td {
+    padding-right: 0.4rem;
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 880px) {
+  .bench,
+  .essay-grid,
+  .reading-grid {
+    grid-template-columns: 1fr;
+  }
+  .bench {
+    gap: 1rem;
+  }
+  .bench-figure,
+  .note-panel {
+    position: static;
+  }
+  .readouts {
+    grid-template-columns: 1fr 1fr;
+  }
+}

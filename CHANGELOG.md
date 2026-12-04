@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Time-keepers page (`keepers.html`): a working model of the Athenian court water clock from the Agora,
+  built from its published dimensions and calibrated to the measured six minutes. Pour the allowance of
+  *Constitution of the Athenians* 67.2, open the tube, drag the official's thumb onto it while the clerk
+  reads; on a measured day the water cannot be stopped. A chart shows the first chous running out in
+  about 2 min 08 s and the second in about 3 min 53 s. Kenyon's Greek of 67.2–4 with a new translation,
+  word notes and the printed page.
+
+### Changed
+
+- Settings from the shared workshop kit on both pages: theme (System, Light, Dark), text size, label size
+  and motion, applied before the first paint. A theme chosen with the old two-way button carries over once.
+
 ## [0.3.0] - 2026-11-26
 
 ### Distribution

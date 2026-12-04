@@ -9,6 +9,7 @@
       "!**/node_modules",
       "!**/tests/fixtures",
       "!**/fonts",
+      "!**/src/kit",
       "!**/studies/chinese-calendar/*.json",
       "!**/studies/planet-frame/*.json",
       "!**/studies/lunar-series/*.json",

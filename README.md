@@ -122,6 +122,29 @@ See [`examples/basic-usage.mjs`](examples/basic-usage.mjs) for a runnable versio
 See [the clock controls and link behavior](docs/clock.md), including month-end
 clamping, BCE dates and the browser's 5001 BCE–5000 CE input range.
 
+## Time-keepers: the Athenian court water clock
+
+[Open the time-keepers page](https://antonsoo.github.io/horologium/keepers.html). In an Athenian court
+each speech ran against water leaving a pot. The page is a working model of the one found in the Agora
+(inventory P 2084, about 400 BCE): pour a speech's allowance from *Constitution of the Athenians* 67.2,
+open the bronze tube, and stop it when the clerk reads, as 67.3 requires. On a measured day the official
+may not stop it. The page reads the passage in Greek from Kenyon's 1920 text, with a new English
+translation, notes and the printed page.
+
+The model takes the pot's published dimensions (Suzanne Young, *Hesperia* 8, 1939, 274–284) and
+Torricelli's law, with one constant set to Young's measured six minutes for a full pot. Two things come
+out of it:
+
+- "Three minutes a chous" is an average. The first of the pot's two choes runs out in about 2 min 08 s,
+  the second takes about 3 min 53 s, because water leaves faster while it stands higher.
+- The dimensions agree with the measurement. A loss-free outflow through the 4 mm opening Young gives
+  would empty the pot in 6 min 27 s; her six minutes needs an effective opening of about 4.15 mm.
+
+`src/keepers/model.ts` holds the model and `tests/keepers-model.test.ts` checks these numbers. How a
+ten-chous allowance was poured, how long a clerk took to read and the measured day's total in choes are
+not known; the page says so and leaves the clerk to you. More time-keepers (an Egyptian outflow clock,
+the merkhet and a star clock) are planned for this page.
+
 ## Usage examples
 
 ```ts

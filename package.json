@@ -51,7 +51,9 @@
     "lint:fix": "biome check --write .",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.lib.json",
     "prepare": "npm run build:lib",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "kit:check": "node src/kit/kit-check.mjs",
+    "test:kit": "KIT_DIST=dist/app node src/kit/kit-browser-check.mjs index.html keepers.html"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
