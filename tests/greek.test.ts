@@ -39,7 +39,8 @@ describe('Greek calendar', () => {
       expect(a.day).toBeGreaterThanOrEqual(1);
       expect(a.day).toBeLessThanOrEqual(30);
     }
-  });
+    // About 3 s alone; other sessions on the machine can stretch it past vitest's 5 s default.
+  }, 30_000);
 
   it('a year needing a 13th lunation intercalates a second Poseideon right after the first', () => {
     // Walk one full year from a known start and confirm month order is
