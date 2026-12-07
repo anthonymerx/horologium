@@ -4,7 +4,7 @@
 
 [![npm](https://img.shields.io/npm/v/@anthonymercer/horologium)](https://www.npmjs.com/package/@anthonymercer/horologium)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm%20Noncommercial-blue.svg)](LICENSE)
-[![Live demo](https://img.shields.io/badge/demo-antonsoo.github.io%2Fhorologium-8a6d3b)](https://antonsoo.github.io/horologium/)
+[![Live demo](https://img.shields.io/badge/demo-anthonymerx.github.io%2Fhorologium-8a6d3b)](https://anthonymerx.github.io/horologium/)
 
 ![Horologium: a bronze Antikythera-inspired dial, date controls and the seasonal hour in Babylon for 4 October 2026 CE](docs/assets/hero.png)
 
@@ -40,7 +40,7 @@ retain the original errors, corrected results and model limits. The
 ## Quickstart
 
 ```sh
-git clone https://github.com/antonsoo/horologium.git
+git clone https://github.com/anthonymerx/horologium.git
 cd horologium
 npm install && npm run dev
 ```
@@ -124,7 +124,7 @@ clamping, BCE dates and the browser's 5001 BCE–5000 CE input range.
 
 ## Time-keepers: the Athenian court water clock
 
-[Open the time-keepers page](https://antonsoo.github.io/horologium/keepers.html). In an Athenian court
+[Open the time-keepers page](https://anthonymerx.github.io/horologium/keepers.html). In an Athenian court
 each speech ran against water leaving a pot. The page is a working model of the one found in the Agora
 (inventory P 2084, about 400 BCE): pour a speech's allowance from *Constitution of the Athenians* 67.2,
 open the bronze tube, and stop it when the clerk reads, as 67.3 requires. On a measured day the official
@@ -313,7 +313,7 @@ your source for any new calendar rule.
 
 ## License
 
-New versions are released under the [PolyForm Noncommercial License 1.0.0](LICENSE). It is free for any noncommercial purpose, including personal study, teaching and research, and for use by charities, schools, universities, research organizations and government institutions. Commercial use needs written permission from Anthony Mercer (anthony@praviel.com). Versions up to commit [`e81bdd3`](https://github.com/antonsoo/horologium/tree/e81bdd3) (2026-11-01) were released under the MIT License, and copies of those versions keep it.
+New versions are released under the [PolyForm Noncommercial License 1.0.0](LICENSE). It is free for any noncommercial purpose, including personal study, teaching and research, and for use by charities, schools, universities, research organizations and government institutions. Commercial use needs written permission from Anthony Mercer (anthony@praviel.com). Versions up to commit [`e81bdd3`](https://github.com/anthonymerx/horologium/tree/e81bdd3) (2026-11-01) were released under the MIT License, and copies of those versions keep it.
 
 [PolyForm Noncommercial 1.0.0](LICENSE) © 2026 Anthony Mercer. The clock page's fonts (Cinzel,
 Cormorant Garamond, EB Garamond) are in `src/app/fonts/`, each under the SIL
@@ -324,4 +324,4 @@ series adapts MIT-licensed code by Sonia Keys and Commenthol; see
 
 ---
 
-<sub>Part of [Officina](https://antonsoo.github.io/officina/), a set of small open-source tools by [Anthony Mercer](https://github.com/antonsoo).</sub>
+<sub>Part of [Officina](https://anthonymerx.github.io/officina/), a set of small open-source tools by [Anthony Mercer](https://github.com/anthonymerx).</sub>

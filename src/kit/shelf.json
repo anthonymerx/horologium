@@ -1,29 +1,29 @@
 {
-  "officina": "https://antonsoo.github.io/officina/",
+  "officina": "https://anthonymerx.github.io/officina/",
   "self": {
     "name": "horologium",
     "label": "Horologium",
     "description": "Explore 13 calendars, ancient planets checked against DE441, and local sunrise and sunset; marginal polar events stay unresolved.",
-    "url": "https://antonsoo.github.io/horologium/"
+    "url": "https://anthonymerx.github.io/horologium/"
   },
   "related": [
     {
       "name": "gnomon",
       "label": "Gnomon",
       "description": "Design horizontal, wall, equatorial and analemmatic sundials; preview either equatorial face and print a full-scale kit with a shared mirrored cut.",
-      "url": "https://antonsoo.github.io/gnomon/"
+      "url": "https://anthonymerx.github.io/gnomon/"
     },
     {
       "name": "planisphere",
       "label": "Planisphere",
       "description": "Build a printable star wheel for either hemisphere, check southern sky orientation, and compare stellar epochs from 3000 BCE to 3000 CE.",
-      "url": "https://antonsoo.github.io/planisphere/"
+      "url": "https://anthonymerx.github.io/planisphere/"
     },
     {
       "name": "akzent",
       "label": "Akzent",
       "description": "Risk an accent rule on Gothic and Sanskrit, keep the comparisons that resist it, then ask which older accents the fictional consonants can actually determine. Read Verner’s German beside complete source pages.",
-      "url": "https://antonsoo.github.io/akzent/"
+      "url": "https://anthonymerx.github.io/akzent/"
     }
   ]
 }

@@ -5,13 +5,13 @@
   "type": "module",
   "author": "Anthony Mercer",
   "license": "PolyForm-Noncommercial-1.0.0",
-  "homepage": "https://antonsoo.github.io/horologium/",
+  "homepage": "https://anthonymerx.github.io/horologium/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/antonsoo/horologium.git"
+    "url": "git+https://github.com/anthonymerx/horologium.git"
   },
   "bugs": {
-    "url": "https://github.com/antonsoo/horologium/issues"
+    "url": "https://github.com/anthonymerx/horologium/issues"
   },
   "publishConfig": {
     "access": "public"

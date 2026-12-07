@@ -229,7 +229,7 @@ The library's code is unchanged; the fixes are in the clock page.
 
 ### Fixed
 
-- Installing from GitHub (`npm install github:antonsoo/horologium`, which the
+- Installing from GitHub (`npm install github:anthonymerx/horologium`, which the
   README recommended) gave a package with no built code, so the import
   failed: there was no `prepare` script to build it. There is one now.
 

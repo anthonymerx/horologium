@@ -188,7 +188,7 @@ app.innerHTML = `
     </section>
   </main>
   <footer class="site-footer wrap">
-    <p>Horologium by Anthony Mercer. Code under the PolyForm Noncommercial licence; <a href="https://github.com/antonsoo/horologium">source</a>. Generated or drawn material on this page is modern and labelled as such.</p>
+    <p>Horologium by Anthony Mercer. Code under the PolyForm Noncommercial licence; <a href="https://github.com/anthonymerx/horologium">source</a>. Generated or drawn material on this page is modern and labelled as such.</p>
   </footer>
 `;
 

@@ -5,7 +5,7 @@ This started as a personal project, but issues and pull requests are welcome.
 ## Setup
 
 ```sh
-git clone https://github.com/antonsoo/horologium.git
+git clone https://github.com/anthonymerx/horologium.git
 cd horologium
 npm install
 ```
