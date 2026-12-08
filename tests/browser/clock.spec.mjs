@@ -322,11 +322,11 @@ test('keyboard skip link retains the time permalink', async ({ page }) => {
   await expect(page).toHaveURL(/#jd=2460341&loc=Rome$/);
 });
 
-test('light/dark desktop and mobile views remain accessible without overflow', async ({ page }) => {
-  for (const width of [1440, 375, 320]) {
-    await page.setViewportSize({ width, height: 900 });
-    if (width === 1440) await load(page);
-    for (const theme of ['light', 'dark']) {
+for (const width of [1440, 375, 320]) {
+  for (const theme of ['light', 'dark']) {
+    test(`${theme} view at ${width}px remains accessible without overflow`, async ({ page }) => {
+      await load(page);
+      await page.setViewportSize({ width, height: 900 });
       await page.evaluate(
         (theme) => document.documentElement.setAttribute('data-theme', theme),
         theme,
@@ -343,9 +343,9 @@ test('light/dark desktop and mobile views remain accessible without overflow', a
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       );
-    }
+    });
   }
-});
+}
 
 test('reconstructed year labels stay on the same civil boundary', async ({ page }) => {
   await load(page, '#jd=2461224.396031973&loc=Athens');
