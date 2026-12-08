@@ -1,10 +1,10 @@
 {
   "note": "Written by .tools/kit_sync.py from showcases/workshop-kit. Do not edit; npm run kit:check verifies it.",
   "version": "0.1.0",
-  "commit": "9434bdc",
+  "commit": "2433637",
   "workshop": "horologium",
   "files": {
-    "LICENSE": "f4cec46403514e2601f3b917ad36bfc8cd9a6d97359ac2f9bb554d2062a251eb",
+    "LICENSE": "fc075662a44e1405b8787a5ee4ad8d868f9ce25d45bc4d6a7ef33117c70c8c19",
     "boot.ts": "7f5a4b43d8cbe87de953e70b5a37f42fff41fb2597b78581ac926173a5317350",
     "dom.ts": "9d2459febd22f2bc0e0fef9321d3a757d009fb8d48cc8c68f81d0668816e3406",
     "drag.ts": "d41db426f4ea30a20242f519b8200db4e5892af3c3454e38c701ccda9ec02f22",

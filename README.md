@@ -315,7 +315,7 @@ your source for any new calendar rule.
 
 New versions are released under the [PolyForm Noncommercial License 1.0.0](LICENSE). It is free for any noncommercial purpose, including personal study, teaching and research, and for use by charities, schools, universities, research organizations and government institutions. Commercial use needs written permission from Anthony Mercer (anthony@praviel.com). Versions up to commit [`e81bdd3`](https://github.com/anthonymerx/horologium/tree/e81bdd3) (2026-11-01) were released under the MIT License, and copies of those versions keep it.
 
-[PolyForm Noncommercial 1.0.0](LICENSE) © 2026 Anthony Mercer. The clock page's fonts (Cinzel,
+[PolyForm Noncommercial 1.0.0](LICENSE) © 2026-2027 Anthony Mercer. The clock page's fonts (Cinzel,
 Cormorant Garamond, EB Garamond) are in `src/app/fonts/`, each under the SIL
 Open Font License ([`LICENSE.txt`](src/app/fonts/LICENSE.txt) there); the page
 serves them itself and asks no other host for anything. The new-moon
